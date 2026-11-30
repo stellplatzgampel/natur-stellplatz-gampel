@@ -84,7 +84,7 @@ const initial = copy.de;
     <main class="shell welcome">
       <h1 data-copy="title">{initial.title}</h1>
       <p class="intro">
-        <span data-copy="welcome">{initial.welcome}</span>
+        <span class="welcome-line" data-copy="welcome">{initial.welcome}</span>
         <span data-copy="view">{initial.view}</span>
       </p>
       <div class="welcome-action">
@@ -170,6 +170,14 @@ const initial = copy.de;
     font-display: swap;
   }
 
+  @font-face {
+    font-family: "Bricolage Grotesque";
+    src: url("/fonts/bricolage-grotesque-700.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+  }
+
   *, *::before, *::after { box-sizing: border-box; }
 
   body {
@@ -203,7 +211,7 @@ const initial = copy.de;
     display: inline-flex;
     align-items: center;
     gap: .65rem;
-    color: #5f5b56;
+    color: #000;
     font: 700 clamp(.9rem, 2.2vw, 1.15rem) / 1.2 var(--serif);
     text-decoration: none;
   }
@@ -242,7 +250,7 @@ const initial = copy.de;
 
   h1 {
     margin: 0;
-    color: var(--forest);
+    color: var(--rot);
     font: 400 clamp(2.75rem, 6.3vw, 5.35rem) / 1.05 "DM Serif Display", var(--serif);
     letter-spacing: -.025em;
     text-wrap: balance;
@@ -261,6 +269,11 @@ const initial = copy.de;
   .intro span { display: block; }
   .intro span + span { margin-top: .15em; }
 
+  .welcome-line {
+    color: #000;
+    font-family: "Bricolage Grotesque", var(--sans);
+  }
+
   .welcome-action {
     position: relative;
     isolation: isolate;
@@ -274,10 +287,12 @@ const initial = copy.de;
     z-index: -1;
     inset: 2px;
     border-radius: 2px;
-    background: linear-gradient(rgba(18,29,15,.72), rgba(18,29,15,.72)),
+    background: linear-gradient(rgba(223,237,204,.78), rgba(223,237,204,.78)),
       url("/images/danke-stellplatz-900.webp") center 31% / cover;
     content: "";
   }
+
+  .welcome-action > .btn-pay { color: var(--rot); }
 
   .welcome-photo {
     display: block;
@@ -306,7 +321,7 @@ const initial = copy.de;
   .payment-info h2 {
     margin: 0 0 .4rem;
     color: var(--forest);
-    font: 400 clamp(1.28rem, 2.2vw, 1.6rem) / 1.16 var(--serif);
+    font: 700 clamp(1.28rem, 2.2vw, 1.6rem) / 1.16 var(--serif);
     text-wrap: balance;
   }
 
