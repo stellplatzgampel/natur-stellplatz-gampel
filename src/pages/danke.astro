@@ -10,7 +10,7 @@ const languages = [
 const copy = {
   de: {
     title: "Danke für deine Zahlung.",
-    intro: "Mach es dir gemütlich und geniesse deine Zeit im Wallis.",
+    intro: "Willkommen im Grünen. Geniesse den Blick auf die Walliser Berge.",
     home: "Zur Stellplatz-Webseite",
     language: "Sprache der Seite",
     photo: "Drohnenaufnahme des Natur Stellplatz Gampel vor den Walliser Bergen",
@@ -23,7 +23,7 @@ const copy = {
   },
   fr: {
     title: "Merci pour votre paiement.",
-    intro: "Installez-vous confortablement et profitez de votre séjour en Valais.",
+    intro: "Bienvenue dans notre coin de verdure. Profitez de la vue sur les montagnes du Valais.",
     home: "Vers le site de l’aire",
     language: "Langue de la page",
     photo: "Vue aérienne de l’aire de Gampel devant les montagnes du Valais",
@@ -36,7 +36,7 @@ const copy = {
   },
   en: {
     title: "Thank you for your payment.",
-    intro: "Make yourself at home and enjoy your time in Valais.",
+    intro: "Welcome to our green corner of Valais. Enjoy the view of the mountains.",
     home: "Visit the campsite website",
     language: "Page language",
     photo: "An aerial view of Natur Stellplatz Gampel against the Valais mountains",
@@ -197,7 +197,7 @@ const initial = copy.de;
     display: inline-flex;
     align-items: center;
     gap: .65rem;
-    color: var(--forest);
+    color: #5f5b56;
     font: 700 clamp(.9rem, 2.2vw, 1.15rem) / 1.2 var(--serif);
     text-decoration: none;
   }
@@ -236,7 +236,7 @@ const initial = copy.de;
 
   h1 {
     margin: 0;
-    color: var(--forest);
+    color: var(--rot);
     font: 400 clamp(2.75rem, 6.3vw, 5.35rem) / 1.05 "DM Serif Display", var(--serif);
     letter-spacing: -.025em;
     text-wrap: balance;
@@ -245,35 +245,31 @@ const initial = copy.de;
   .intro {
     max-width: 46ch;
     margin: .85rem auto 0;
-    color: var(--muted);
+    color: #595652;
     text-wrap: balance;
   }
 
   .welcome-action {
-    position: relative;
-    isolation: isolate;
     display: inline-block;
     max-width: 100%;
     margin-top: 1.5rem;
   }
 
-  .welcome-action::before {
-    position: absolute;
-    z-index: -1;
-    inset: 2px;
-    border-radius: 2px;
-    background: #26381e;
-    content: "";
+  .welcome-action > .btn-pay { background: var(--rot); }
+  .welcome-action > .btn-pay:hover {
+    background: #a52626;
+    color: #fff;
   }
 
   .welcome-photo {
     display: block;
     width: 100%;
-    height: clamp(17rem, 37vw, 30rem);
+    height: clamp(16rem, 34vw, 27rem);
     margin-top: clamp(1.8rem, 3.9vw, 3rem);
     border-radius: 14px;
     object-fit: cover;
-    object-position: center 15%;
+    object-position: center top;
+    filter: saturate(.9);
   }
 
   .payment-info {
@@ -313,7 +309,7 @@ const initial = copy.de;
     .shell { width: calc(100% - 2rem); }
     .brand { gap: .4rem; }
     .languages button { min-width: 2.15rem; }
-    .welcome-photo { height: clamp(14rem, 65vw, 24rem); border-radius: 10px; }
+    .welcome-photo { height: clamp(12.5rem, 56vw, 22rem); border-radius: 10px; }
     .payment-info { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
     .payment-info section + section { padding: 1rem 0 0; border-left: 0; border-top: 1px solid var(--line); }
   }
