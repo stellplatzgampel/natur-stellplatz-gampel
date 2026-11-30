@@ -258,7 +258,7 @@ const initial = copy.de;
 
   .intro {
     max-width: 46ch;
-    margin: 1.05rem auto 0;
+    margin: clamp(1.75rem, 3vw, 2.55rem) auto 0;
     color: #595652;
     font-size: clamp(1.15rem, 2.15vw, 1.65rem);
     font-weight: 700;
@@ -279,7 +279,7 @@ const initial = copy.de;
     isolation: isolate;
     display: inline-block;
     max-width: 100%;
-    margin-top: 1.5rem;
+    margin-top: clamp(2rem, 3.3vw, 2.75rem);
   }
 
   .welcome-action::before {
@@ -287,12 +287,13 @@ const initial = copy.de;
     z-index: -1;
     inset: 2px;
     border-radius: 2px;
-    background: linear-gradient(rgba(223,237,204,.78), rgba(223,237,204,.78)),
+    background: linear-gradient(rgba(188,215,153,.86), rgba(188,215,153,.86)),
       url("/images/danke-stellplatz-900.webp") center 31% / cover;
     content: "";
   }
 
   .welcome-action > .btn-pay { color: var(--rot); }
+  .welcome-action > .btn-pay:hover { background: rgba(255,255,255,.24); }
 
   .welcome-photo {
     display: block;
