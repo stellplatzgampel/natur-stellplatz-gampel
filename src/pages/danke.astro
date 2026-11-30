@@ -10,7 +10,8 @@ const languages = [
 const copy = {
   de: {
     title: "Danke für deine Zahlung.",
-    intro: "Willkommen im Grünen. Geniesse den Blick auf die Walliser Berge.",
+    welcome: "Willkommen im Grünen.",
+    view: "Geniesse den Blick auf die Walliser Berge.",
     home: "Zur Stellplatz-Webseite",
     language: "Sprache der Seite",
     photo: "Drohnenaufnahme des Natur Stellplatz Gampel vor den Walliser Bergen",
@@ -23,7 +24,8 @@ const copy = {
   },
   fr: {
     title: "Merci pour votre paiement.",
-    intro: "Bienvenue dans notre coin de verdure. Profitez de la vue sur les montagnes du Valais.",
+    welcome: "Bienvenue dans notre coin de verdure.",
+    view: "Profitez de la vue sur les montagnes du Valais.",
     home: "Vers le site de l’aire",
     language: "Langue de la page",
     photo: "Vue aérienne de l’aire de Gampel devant les montagnes du Valais",
@@ -36,7 +38,8 @@ const copy = {
   },
   en: {
     title: "Thank you for your payment.",
-    intro: "Welcome to our green corner of Valais. Enjoy the view of the mountains.",
+    welcome: "Welcome to our green corner of Valais.",
+    view: "Enjoy the view of the mountains.",
     home: "Visit the campsite website",
     language: "Page language",
     photo: "An aerial view of Natur Stellplatz Gampel against the Valais mountains",
@@ -80,7 +83,10 @@ const initial = copy.de;
 
     <main class="shell welcome">
       <h1 data-copy="title">{initial.title}</h1>
-      <p class="intro" data-copy="intro">{initial.intro}</p>
+      <p class="intro">
+        <span data-copy="welcome">{initial.welcome}</span>
+        <span data-copy="view">{initial.view}</span>
+      </p>
       <div class="welcome-action">
         <a class="btn-pay" href="/" data-copy="home">{initial.home}</a>
       </div>
@@ -236,7 +242,7 @@ const initial = copy.de;
 
   h1 {
     margin: 0;
-    color: var(--rot);
+    color: var(--forest);
     font: 400 clamp(2.75rem, 6.3vw, 5.35rem) / 1.05 "DM Serif Display", var(--serif);
     letter-spacing: -.025em;
     text-wrap: balance;
@@ -244,21 +250,33 @@ const initial = copy.de;
 
   .intro {
     max-width: 46ch;
-    margin: .85rem auto 0;
+    margin: 1.05rem auto 0;
     color: #595652;
+    font-size: clamp(1.15rem, 2.15vw, 1.65rem);
+    font-weight: 700;
+    line-height: 1.4;
     text-wrap: balance;
   }
 
+  .intro span { display: block; }
+  .intro span + span { margin-top: .15em; }
+
   .welcome-action {
+    position: relative;
+    isolation: isolate;
     display: inline-block;
     max-width: 100%;
     margin-top: 1.5rem;
   }
 
-  .welcome-action > .btn-pay { background: var(--rot); }
-  .welcome-action > .btn-pay:hover {
-    background: #a52626;
-    color: #fff;
+  .welcome-action::before {
+    position: absolute;
+    z-index: -1;
+    inset: 2px;
+    border-radius: 2px;
+    background: linear-gradient(rgba(18,29,15,.72), rgba(18,29,15,.72)),
+      url("/images/danke-stellplatz-900.webp") center 31% / cover;
+    content: "";
   }
 
   .welcome-photo {
