@@ -1,4 +1,5 @@
 ---
+import "../styles/booking-button.css";
 import { news, newsTranslations, winterHighlights, winterOffer, winterSectionCopy } from "../data/news";
 const winterCopy = winterOffer.copy.de;
 const winterKey = `news_${winterOffer.id}_`;
@@ -426,15 +427,6 @@ const winterLabels = {
     }
     .preis-season:first-of-type { margin-top: .25rem; padding-top: 0; border-top: none; }
     .preis-unbegrenzt { text-align: center; margin: 1.25rem 0; font-size: .82rem; color: var(--text-soft); font-style: italic; }
-    .btn-book {
-      display: block; width: 100%;
-      background: var(--rot); color: #fff;
-      padding: .9rem; border-radius: 4px;
-      font-size: .95rem; font-weight: 700; font-family: var(--sans);
-      border: none; cursor: pointer; text-align: center;
-      transition: background .2s; margin-top: 1.5rem;
-    }
-    .btn-book:hover { background: #a52626; }
     .winter-price {
       display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
       align-items: center; gap: clamp(1.5rem, 4vw, 3.5rem); margin-top: 2rem;

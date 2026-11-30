@@ -1,0 +1,10 @@
+:is(.preis-col, .welcome) > .btn-book {
+  display: block; width: 100%;
+  background: var(--rot); color: #fff;
+  padding: .9rem; border-radius: 4px;
+  font-size: .95rem; font-weight: 700; font-family: var(--sans);
+  text-decoration: none;
+  border: none; cursor: pointer; text-align: center;
+  transition: background .2s; margin-top: 1.5rem;
+}
+:is(.preis-col, .welcome) > .btn-book:hover { background: #a52626; }
