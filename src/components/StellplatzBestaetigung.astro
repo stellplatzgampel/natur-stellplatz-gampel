@@ -1,0 +1,372 @@
+---
+import "../styles/booking-button.css";
+
+const languages = [
+  { code: "de", name: "Deutsch" },
+  { code: "fr", name: "Français" },
+  { code: "en", name: "English" },
+] as const;
+
+interface Props {
+  titles: Record<(typeof languages)[number]["code"], string>;
+}
+
+const { titles } = Astro.props;
+
+const copy = {
+  de: {
+    title: titles.de,
+    welcome: "Willkommen im Grünen.",
+    view: "Geniesse den Blick auf die Walliser Berge.",
+    home: "Zur Stellplatz-Webseite",
+    language: "Sprache der Seite",
+    photo: "Drohnenaufnahme des Natur Stellplatz Gampel vor den Walliser Bergen",
+    receiptTitle: "Deine Zahlungsbestätigung",
+    receipt: "Deine Zahlungsbestätigung findest du in der E-Mail von Payrexx. Bewahre die E-Mail für Rückfragen auf.",
+    directions: "Anfahrt",
+    map: "In Google Maps öffnen",
+    question: "Fragen zu deiner Zahlung?",
+    contact: "Kontakt aufnehmen",
+  },
+  fr: {
+    title: titles.fr,
+    welcome: "Bienvenue dans notre coin de verdure.",
+    view: "Profitez de la vue sur les montagnes du Valais.",
+    home: "Vers le site de l’aire",
+    language: "Langue de la page",
+    photo: "Vue aérienne de l’aire de Gampel devant les montagnes du Valais",
+    receiptTitle: "Votre confirmation de paiement",
+    receipt: "Vous trouverez votre confirmation de paiement dans l’e-mail de Payrexx. Conservez-le pour toute question.",
+    directions: "Itinéraire",
+    map: "Ouvrir dans Google Maps",
+    question: "Une question sur votre paiement ?",
+    contact: "Nous contacter",
+  },
+  en: {
+    title: titles.en,
+    welcome: "Welcome to our green corner of Valais.",
+    view: "Enjoy the view of the mountains.",
+    home: "Visit the campsite website",
+    language: "Page language",
+    photo: "An aerial view of Natur Stellplatz Gampel against the Valais mountains",
+    receiptTitle: "Your payment confirmation",
+    receipt: "You’ll find your payment confirmation in the email from Payrexx. Keep the email handy in case you have a question.",
+    directions: "How to find us",
+    map: "Open in Google Maps",
+    question: "Questions about your payment?",
+    contact: "Get in touch",
+  },
+};
+
+const initial = copy.de;
+---
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{initial.title.slice(0, -1)} | Natur Stellplatz Gampel</title>
+    <meta name="robots" content="noindex, follow" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#F8EFDF" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  </head>
+  <body>
+    <header class="shell header">
+      <a class="brand" href="/">
+        <img src="/images/logo.png" width="280" height="245" alt="" />
+        <span>Natur Stellplatz Gampel</span>
+      </a>
+      <div class="languages" role="group" aria-label={initial.language} hidden>
+        {languages.map(({ code, name }) => (
+          <button type="button" data-language={code} lang={code} aria-label={name} aria-pressed={code === "de" ? "true" : "false"}>
+            {code.toUpperCase()}
+          </button>
+        ))}
+      </div>
+    </header>
+
+    <main class="shell welcome">
+      <h1 data-copy="title">{initial.title}</h1>
+      <p class="intro">
+        <span class="welcome-line" data-copy="welcome">{initial.welcome}</span>
+        <span data-copy="view">{initial.view}</span>
+      </p>
+      <div class="welcome-action">
+        <a class="btn-pay" href="/" data-copy="home">{initial.home}</a>
+      </div>
+      <img
+        class="welcome-photo"
+        src="/images/danke-stellplatz-1500.webp"
+        srcset="/images/danke-stellplatz-900.webp 900w, /images/danke-stellplatz-1500.webp 1500w, /images/danke-stellplatz-2400.webp 2400w"
+        sizes="(max-width: 700px) calc(100vw - 2rem), (max-width: 1188px) calc(100vw - 3rem), 1140px"
+        width="2400"
+        height="1800"
+        alt={initial.photo}
+        fetchpriority="high"
+      />
+      <div class="payment-info">
+        <section aria-labelledby="receipt-title">
+          <h2 id="receipt-title" data-copy="receiptTitle">{initial.receiptTitle}</h2>
+          <p data-copy="receipt">{initial.receipt}</p>
+        </section>
+        <section aria-labelledby="directions-title">
+          <h2 id="directions-title" data-copy="directions">{initial.directions}</h2>
+          <address>Lampertji 7 · 3945 Gampel</address>
+          <a href="https://www.google.com/maps/search/Lampertji+7+Gampel+Stellplatz">
+            <span data-copy="map">{initial.map}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </section>
+        <section aria-labelledby="contact-title">
+          <h2 id="contact-title" data-copy="question">{initial.question}</h2>
+          <a href="/#kontakt" data-copy="contact">{initial.contact}</a>
+        </section>
+      </div>
+    </main>
+
+    <script is:inline define:vars={{ copy }}>
+      const switcher = document.querySelector(".languages");
+      const buttons = switcher.querySelectorAll("[data-language]");
+      const photo = document.querySelector(".welcome-photo");
+      const translated = document.querySelectorAll("[data-copy]");
+      let savedLanguage;
+      try {
+        savedLanguage = localStorage.getItem("lang");
+      } catch {}
+
+      function setLanguage(language) {
+        const words = copy[language];
+        document.documentElement.lang = language;
+        document.title = words.title.slice(0, -1) + " | Natur Stellplatz Gampel";
+        translated.forEach((element) => {
+          element.textContent = words[element.dataset.copy];
+        });
+        photo.alt = words.photo;
+        switcher.setAttribute("aria-label", words.language);
+        buttons.forEach((button) => {
+          button.setAttribute("aria-pressed", String(button.dataset.language === language));
+        });
+      }
+
+      const browserLanguage = (navigator.language || "de").split("-")[0];
+      const initialLanguage = Object.hasOwn(copy, savedLanguage) ? savedLanguage : browserLanguage;
+      setLanguage(Object.hasOwn(copy, initialLanguage) ? initialLanguage : "de");
+      buttons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const language = button.dataset.language;
+          setLanguage(language);
+          try {
+            localStorage.setItem("lang", language);
+          } catch {}
+        });
+      });
+      switcher.hidden = false;
+    </script>
+  </body>
+</html>
+
+<style>
+  @font-face {
+    font-family: "DM Serif Display";
+    src: url("/fonts/dm-serif-display.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "Bricolage Grotesque";
+    src: url("/fonts/bricolage-grotesque-700.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  body {
+    --rot: #8b2020;
+    --forest: #2d5016;
+    --cream: #f8efdf;
+    --muted: #525a4e;
+    --line: #dedbd1;
+    --serif: "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: -apple-system, "Helvetica Neue", sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    background: var(--cream);
+    color: #1a1a18;
+    font: 1.0625rem / 1.65 var(--sans);
+  }
+
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--rot); outline-offset: 4px; }
+  .shell { width: min(100% - 3rem, 71.25rem); margin-inline: auto; }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .7rem;
+    padding-block: .45rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: .65rem;
+    color: #000;
+    font: 700 clamp(.9rem, 2.2vw, 1.15rem) / 1.2 var(--serif);
+    text-decoration: none;
+  }
+
+  .brand img {
+    display: block;
+    flex: none;
+    width: 88px;
+    height: auto;
+    mix-blend-mode: multiply;
+    clip-path: inset(0 0 0 9px round 30px);
+  }
+
+  .brand:hover { text-decoration: underline; text-underline-offset: .2em; }
+  .languages:not([hidden]) { display: flex; gap: .15rem; }
+
+  .languages button {
+    min-width: 2.55rem;
+    min-height: 2.55rem;
+    border: 0;
+    border-radius: 4px;
+    padding: .35rem;
+    background: transparent;
+    color: var(--rot);
+    font: 700 .82rem / 1 var(--sans);
+    cursor: pointer;
+  }
+
+  .languages button:hover { background: #f0e3dd; }
+  .languages button[aria-pressed="true"] { background: var(--rot); color: #fff; }
+
+  .welcome {
+    padding-block: clamp(2.25rem, 5.6vw, 4.6rem) clamp(2rem, 4vw, 3.75rem);
+    text-align: center;
+  }
+
+  h1 {
+    margin: 0;
+    color: var(--rot);
+    font: 400 clamp(2.75rem, 6.3vw, 5.35rem) / 1.05 "DM Serif Display", var(--serif);
+    letter-spacing: -.025em;
+    text-wrap: balance;
+  }
+
+  .intro {
+    max-width: 46ch;
+    margin: clamp(1.75rem, 3vw, 2.55rem) auto 0;
+    color: #595652;
+    font-size: clamp(1.15rem, 2.15vw, 1.65rem);
+    font-weight: 700;
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+
+  .intro span { display: block; }
+  .intro span + span { margin-top: .15em; }
+
+  .welcome-line {
+    color: #000;
+    font-family: "Bricolage Grotesque", var(--sans);
+  }
+
+  .welcome-action {
+    display: inline-block;
+    max-width: 100%;
+    margin-top: clamp(2rem, 3.3vw, 2.75rem);
+  }
+
+  .welcome-action > .btn-pay {
+    min-height: 59px;
+    padding-inline: clamp(1rem, 9vw, 2.65rem);
+    border: 0;
+    border-radius: 11px;
+    background: var(--rot);
+    box-shadow: 0 4px 9px rgba(139,32,32,.18);
+    backdrop-filter: none;
+    animation: welcomeButtonPulse 3s ease-in-out infinite;
+  }
+
+  .welcome-action > .btn-pay:hover {
+    background: var(--rot);
+    color: #fff;
+  }
+
+  @keyframes welcomeButtonPulse {
+    0%, 100% {
+      scale: 1;
+      box-shadow: 0 4px 9px rgba(139,32,32,.18), 0 0 0 0 rgba(189,68,63,.25);
+    }
+    50% {
+      scale: 1.025;
+      box-shadow: 0 6px 14px rgba(139,32,32,.22), 0 0 0 7px rgba(189,68,63,.08);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .welcome-action > .btn-pay { animation: none; }
+  }
+
+  .welcome-photo {
+    display: block;
+    width: 100%;
+    height: clamp(16rem, 34vw, 27rem);
+    margin-top: clamp(1.8rem, 3.9vw, 3rem);
+    border-radius: 14px;
+    object-fit: cover;
+    object-position: center top;
+    filter: saturate(.9);
+  }
+
+  .payment-info {
+    display: grid;
+    grid-template-columns: minmax(0, 1.18fr) repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 2.4rem;
+    margin-top: clamp(2rem, 4.5vw, 3.4rem);
+    text-align: left;
+  }
+
+  .payment-info section + section {
+    padding-left: 2.4rem;
+    border-left: 1px solid var(--line);
+  }
+
+  .payment-info h2 {
+    margin: 0 0 .4rem;
+    color: var(--forest);
+    font: 700 clamp(1.28rem, 2.2vw, 1.6rem) / 1.16 var(--serif);
+    text-wrap: balance;
+  }
+
+  .payment-info p, .payment-info address { margin: 0; color: var(--muted); }
+  .payment-info address { font-style: normal; }
+  .payment-info a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: .4rem;
+    padding-block: .2rem;
+    color: var(--rot);
+    font-weight: 700;
+    text-underline-offset: .2em;
+  }
+  .payment-info a:hover { text-decoration-thickness: 2px; }
+
+  @media (max-width: 700px) {
+    .shell { width: calc(100% - 2rem); }
+    .brand { gap: .4rem; }
+    .languages button { min-width: 2.15rem; }
+    .welcome-photo { height: clamp(12.5rem, 56vw, 22rem); border-radius: 10px; }
+    .payment-info { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+    .payment-info section + section { padding: 1rem 0 0; border-left: 0; border-top: 1px solid var(--line); }
+  }
+</style>
