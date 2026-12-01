@@ -8,16 +8,18 @@ const languages = [
 ] as const;
 
 interface Props {
-  titles: Record<(typeof languages)[number]["code"], string>;
+  introduction: Record<(typeof languages)[number]["code"], {
+    title: string;
+    welcome: string;
+    view: string;
+  }>;
 }
 
-const { titles } = Astro.props;
+const { introduction } = Astro.props;
 
 const copy = {
   de: {
-    title: titles.de,
-    welcome: "Willkommen im Grünen.",
-    view: "Geniesse den Blick auf die Walliser Berge.",
+    ...introduction.de,
     home: "Zur Stellplatz-Webseite",
     language: "Sprache der Seite",
     photo: "Drohnenaufnahme des Natur Stellplatz Gampel vor den Walliser Bergen",
@@ -29,9 +31,7 @@ const copy = {
     contact: "Kontakt aufnehmen",
   },
   fr: {
-    title: titles.fr,
-    welcome: "Bienvenue dans notre coin de verdure.",
-    view: "Profitez de la vue sur les montagnes du Valais.",
+    ...introduction.fr,
     home: "Vers le site de l’aire",
     language: "Langue de la page",
     photo: "Vue aérienne de l’aire de Gampel devant les montagnes du Valais",
@@ -43,9 +43,7 @@ const copy = {
     contact: "Nous contacter",
   },
   en: {
-    title: titles.en,
-    welcome: "Welcome to our green corner of Valais.",
-    view: "Enjoy the view of the mountains.",
+    ...introduction.en,
     home: "Visit the campsite website",
     language: "Page language",
     photo: "An aerial view of Natur Stellplatz Gampel against the Valais mountains",
